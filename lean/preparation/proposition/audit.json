@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Width one and phases at every integer multiple of two pi remain in the quantified domain.",
+      "clause": "width-phase-and-constant",
+      "conclusion": "The bound in the theorem is a supremum over real phases for each width. The pointwise universal inequality expresses the same bound.",
+      "definitions": "The parameter b is the cell width and theta is the real phase of the exact Bloch symbol.",
+      "dependencies": "The conversion from a bounded supremum to pointwise bounds uses the nonempty real phase domain and the ordinary real order.",
+      "hypotheses": "The estimate assumes width at least one, which implies the positive width needed for the model. The phase is unrestricted.",
+      "nonvacuity": "Width one and phase zero give an admissible pair, so the implication and universal phase domain have concrete instances.",
+      "quantifiers": "A single real constant is chosen before the two universally quantified real parameters, exactly as in the theorem.",
+      "scope_and_credit": "This is the absolute remainder in loning’s first checklist item and the first estimate of the subsequent written proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Open endpoints implement the stated open cell and do not affect the Lebesgue pairing. Off-cell test inputs make no contribution to the kernel pairing.",
+      "clause": "complex-cell-and-pairing",
+      "conclusion": "The test-vector equality specifies the same integral operator on the supported subspace and its zero extension on the orthogonal complement.",
+      "definitions": "Zero extension identifies complex cell Lebesgue square-integrable functions with the supported subspace. The nested integrals conjugate the output test vector.",
+      "dependencies": "The bounded cell kernel is square integrable on the finite rectangle. Pairing with all outputs determines a bounded operator uniquely.",
+      "hypotheses": "The endpoints of the open finite interval have Lebesgue measure zero, and the kernel is extended by zero outside that interval in both variables.",
+      "nonvacuity": "For an admitted width, the cell has positive measure. The on-cell oscillatory rank-one kernels act on nontrivial square-integrable functions.",
+      "quantifiers": "The representing bounded complex-linear operator is chosen for each admitted width and phase and tested against all inputs and outputs.",
+      "scope_and_credit": "The rank-one convention and complex Hilbert space are from loning’s written model. Zero extension is the equivalent Lean representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At phase zero the zero frequency is dropped and only positive integer indices contribute. At other seam representatives the integer reindexing gives the same convention.",
+      "clause": "strict-positive-bloch-symbol",
+      "conclusion": "The Lean integer series sets excluded terms to zero and preserves the factor two pi divided by width multiplying the same exact symbol kernel.",
+      "definitions": "The oscillatory kernel is the product of the phase factor at the output and its conjugate at the input, with the stated exponential weight and prefactor.",
+      "dependencies": "The geometric bound is specific to the strict positive-frequency Cauchy symbol. The zero-extended kernel uses the complex exponential and real pi from Mathlib.",
+      "hypotheses": "Positive width makes the frequency denominator nonzero. Strict positivity filters the terms and leaves a geometrically summable tail.",
+      "nonvacuity": "For a fixed width and phase, sufficiently large positive integer indices have positive frequencies, and their geometric decay gives a genuine convergent series.",
+      "quantifiers": "For every admissible width and every real phase the symbol sums over all integer indices with strictly positive associated frequency.",
+      "scope_and_credit": "Loning’s symbol definition and seam convention specify the local question. The reference to later rectangular estimates supplies context for corner blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero extension sets the kernel to zero at finite cell endpoints and off the rectangle. These assignments preserve the Lebesgue operator.",
+      "clause": "reference-kernel-and-subtraction",
+      "conclusion": "The reference kernel is subtracted from the Bloch kernel after multiplication of the integer series by its prefactor.",
+      "definitions": "On the open cell rectangle the reference is the inverse of one minus the imaginary unit times output coordinate minus input coordinate.",
+      "dependencies": "The written model gives this kernel directly and identifies it again as the zero Fourier coefficient by the stated sign convention.",
+      "hypotheses": "The denominator has real part one for every pair of real coordinates, and the rectangle restriction applies to both terms of the difference.",
+      "nonvacuity": "The reference denominator stays nonzero throughout an admitted cell, and the operator acts on a positive-width cell.",
+      "quantifiers": "The reference kernel depends on the width through the cell domain and occurs for every phase without any independent phase parameter.",
+      "scope_and_credit": "The reference is loning’s unperiodized cell operator. The matched conclusion concerns the difference between the exact symbol and that operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size zero contributes the value zero to the trace sums. Added orthogonal complement from zero extension leaves nonzero singular values unchanged.",
+      "clause": "trace-class-and-full-trace-norm",
+      "conclusion": "The represented difference is trace class, and the numerical estimate uses the sum of all singular values without a normalization factor.",
+      "definitions": "Bounded finite orthonormal pairing sums express trace-class membership. Their real supremum on a trace-class operator is its full trace norm.",
+      "dependencies": "The standard trace-class characterization by finite orthonormal pairings agrees with the singular-value definition under the Hilbert space inner product.",
+      "hypotheses": "Both orthonormal families lie in the complex ambient Lebesgue space. The target explicitly requires boundedness before applying the norm estimate.",
+      "nonvacuity": "The trace sums contain zero, and the boundedness obligation ensures a finite supremum. Trace class is an explicit conjunct of the target.",
+      "quantifiers": "The trace witness is required for each width and phase. The trace test ranges over every finite size and both orthonormal systems.",
+      "scope_and_credit": "Loning specifies full operator trace norm and establishes trace-norm summability for the symbol, with the reference coefficient also trace class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The estimate covers width one as well as arbitrarily large widths. The strict frequency convention keeps the seam in the same estimate.",
+      "clause": "uniform-logarithmic-error",
+      "conclusion": "The absolute value compares the complete cell difference with the logarithm with leading coefficient one and a bounded remainder.",
+      "definitions": "The error uses the full trace norm of the represented difference and the natural logarithm of one plus the width.",
+      "dependencies": "Written equation one follows from the trace-class coefficient decomposition, the adjacent block comparison and the reverse triangle inequality.",
+      "hypotheses": "The width lower bound guarantees the positive logarithm argument. The representing and trace-class conjuncts tie the norm to the exact operator.",
+      "nonvacuity": "The cell is nonempty and the reference logarithm is already positive at width one. The bound is an actual uniform numerical constraint.",
+      "quantifiers": "One absolute constant bounds the absolute error for every width at least one and for every real phase.",
+      "scope_and_credit": "The first checklist item is the original independent local subquestion. Equation one is its later written answer by loning.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e88a072f1d4349a727374b3a47b21cd91c75ae1252f77880ccc80c8a30a40be2",
+  "repository": "lean4human/L4H-20261212-090557-F0D8-PhaseUniformLogarithmicLawForTheCauchyBlochCell",
+  "reviewer_operation": "site-review-KB8Sa6zrpLpQxtqFisCvn20TZ0m-hSHuyqIQyPgeAFY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first checklist item of Trureturing Books issue 10021 independently asks for the exact cell logarithmic law with a phase-uniform bounded remainder. Loning’s later comment specifies the complex cell, rank-one convention, strict frequency cutoff, reference kernel and full trace norm in body lines five through twenty-three. Its first estimate and the proof through the adjacent-cell blocks establish the frozen local conclusion with the positive-width model and the width-at-least-one estimate. The second checklist item asks for the separate integrated crossover coefficient. The third item asks for procedural review. The frozen manuscript and target cover the first item in full.",
+  "source_digest": "6821d1266d05f200406a3e7ce677530ca52f004fda9cd11c827fd13c454a1258",
+  "target_id": "proposition"
+}
