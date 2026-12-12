@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-090557-F0D8-PhaseUniformLogarithmicLawForTheCauchyBlochCell",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that there is an absolute $C\\ge 0$ such that for all $b\\ge1$ and all $\\theta\\in\\mathbb R$, the exact cell difference is trace class and\n$$\\big|\\|F_b(\\theta)-C_0(b)\\|_1-\\log(1+b)\\big|\\le C.$$",
+          "title": "Phase-uniform logarithmic trace-norm law for the Cauchy Bloch cell",
+          "value": "It controls the norm of the whole Bloch cell uniformly over phase before averaging."
+        },
+        "zh": {
+          "statement": "证明存在绝对常数 $C\\ge0$，使对所有 $b\\ge1$ 和 $\\theta\\in\\mathbb R$，精确胞元差算子属于迹类，且\n$$\\big|\\|F_b(\\theta)-C_0(b)\\|_1-\\log(1+b)\\big|\\le C.$$",
+          "title": "柯西布洛赫胞元关于相位一致的迹范数对数律",
+          "value": "它在相位平均之前一致控制整个布洛赫胞元的迹范数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "loning"
+        ],
+        "locator": "First checklist item, the local law for the exact cell with a phase-uniform remainder. 核对清单第一项，精确胞元的相位一致局部余项。",
+        "path": "README.md",
+        "prior_credit": "loning supplied the subsequent written proof in the same issue thread. Theorem, first displayed estimate, and the proof from the symbol and its Fourier coefficients through the adjacent-cell blocks. loning 在同一议题的后续评论中给出了书面证明。定理的第一个估计，以及证明中从符号及其傅里叶系数到相邻胞元块的各节。",
+        "revision": "904ab400116779ee5afbdfd54b5dfdfd5cefa275",
+        "sha256": "6821d1266d05f200406a3e7ce677530ca52f004fda9cd11c827fd13c454a1258"
+      },
+      "state": "preparing",
+      "target_digest": "71fdf41bed3863cf07774053fe1ec6835ba6db28dd4c8acd8664ac3ff56d0664"
+    }
+  }
 }
