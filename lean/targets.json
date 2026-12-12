@@ -24,6 +24,30 @@
           "value": "它在相位平均之前一致控制整个布洛赫胞元的迹范数。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower width endpoint is included. Strictly positive frequencies exclude the zero term at every phase seam, and finite cell endpoints are Lebesgue null sets.",
+        "correspondence": {
+          "conclusion": "The exact cell difference is trace class and its full trace norm stays within one absolute constant of the natural logarithm of one plus the width.",
+          "correspondence": "The pointwise quantifier over phase is equivalent to the supremum estimate in the written answer. Zero extension preserves the trace norm.",
+          "definitions": "The complex Lebesgue cell, rank-one convention, strictly positive Bloch series and reference Cauchy kernel are identified by their zero-extended pairings.",
+          "hypotheses": "The model uses a positive real width and the estimate requires width at least one. All real phases remain in scope.",
+          "reviewer": "site-review-KB8Sa6zrpLpQxtqFisCvn20TZ0m-hSHuyqIQyPgeAFY",
+          "scope": "The local estimate corresponds to the original first checklist item. The physical crossover profile and its ordered limits belong to the second question.",
+          "source_statement": "The first checklist item in Books issue 10021 requests the exact cell logarithmic trace-norm law with a phase-uniform bounded remainder."
+        },
+        "dependencies": "The target imports Mathlib. The meaning of the integral pairing and the full trace norm uses zero extension and the finite orthonormal characterization of trace class.",
+        "domains": "Widths are real, phases run over the real line and the Bloch sum is indexed by integers. The ambient space is complex Lebesgue square-integrable functions.",
+        "evidence": {
+          "audit_sha256": "2a7cc910187ceaf5872cc083e944e4fed3d7bfffeb8c4cf1220376bbfc0a568c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e88a072f1d4349a727374b3a47b21cd91c75ae1252f77880ccc80c8a30a40be2"
+        },
+        "nonvacuity": "Width one and phase zero are admitted and define a nonempty cell with a convergent positive-frequency series. The finite trace sums include the empty sum.",
+        "preparer": "site-publication-904ab400116779ee5afbdfd54b5dfdfd5cefa275",
+        "reviewer": "site-review-KB8Sa6zrpLpQxtqFisCvn20TZ0m-hSHuyqIQyPgeAFY",
+        "source_sha256": "6821d1266d05f200406a3e7ce677530ca52f004fda9cd11c827fd13c454a1258",
+        "target_digest": "71fdf41bed3863cf07774053fe1ec6835ba6db28dd4c8acd8664ac3ff56d0664"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "904ab400116779ee5afbdfd54b5dfdfd5cefa275",
         "sha256": "6821d1266d05f200406a3e7ce677530ca52f004fda9cd11c827fd13c454a1258"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "71fdf41bed3863cf07774053fe1ec6835ba6db28dd4c8acd8664ac3ff56d0664"
     }
   }
