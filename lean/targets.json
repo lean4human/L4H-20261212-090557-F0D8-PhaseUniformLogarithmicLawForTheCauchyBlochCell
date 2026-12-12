@@ -31,11 +31,11 @@
         "locator": "First checklist item, the local law for the exact cell with a phase-uniform remainder. 核对清单第一项，精确胞元的相位一致局部余项。",
         "path": "README.md",
         "prior_credit": "loning supplied the subsequent written proof in the same issue thread. Theorem, first displayed estimate, and the proof from the symbol and its Fourier coefficients through the adjacent-cell blocks. loning 在同一议题的后续评论中给出了书面证明。定理的第一个估计，以及证明中从符号及其傅里叶系数到相邻胞元块的各节。",
-        "revision": "904ab400116779ee5afbdfd54b5dfdfd5cefa275",
-        "sha256": "6821d1266d05f200406a3e7ce677530ca52f004fda9cd11c827fd13c454a1258"
+        "revision": "46738d0d861b64a3d1cf671313f3d1a52a96e16c",
+        "sha256": "2ea4952617c17dbb85cd4d24d1eb4f059987607e57d3a33258f797734adc3f33"
       },
       "state": "preparing",
-      "target_digest": "71fdf41bed3863cf07774053fe1ec6835ba6db28dd4c8acd8664ac3ff56d0664"
+      "target_digest": "8b21a40e52cd6c409aa0de68220a7c0f7251975bf5e562a269618865f88d28b6"
     }
   }
 }
