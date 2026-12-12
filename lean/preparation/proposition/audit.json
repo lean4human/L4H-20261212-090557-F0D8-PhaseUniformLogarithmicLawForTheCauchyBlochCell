@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "宽度一和所有相位接缝均在全称量词范围内，可按原文使用严格正频率。",
+      "clause": "width-phase-and-constant",
+      "conclusion": "同一个常数须对每一允许的宽度和相位同时满足差算子的迹类断言及误差界。",
+      "definitions": "宽度确定积分胞元，实相位进入整数频率网格，绝对常数独立于二者。",
+      "dependencies": "实相位全称界与书面式一的上确界界互推，正宽度确保频率分母有效。",
+      "hypotheses": "定理要求宽度至少为一，蕴含模型定义所需的严格正宽度。实相位没有附加限制。",
+      "nonvacuity": "宽度一和相位零满足前提，胞元长度为一且包含非零平方可积函数。",
+      "quantifiers": "一个非负实常数先于全部实宽度与实相位，给定宽度和相位后才取得表示算子。",
+      "scope_and_credit": "loning 在原议题第一项提出逐胞元一致界，后续评论首式给出正向解答。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "开区间两端是勒贝格零测集，环境中胞元外输入的配对为零，输出也支撑在胞元内。",
+      "clause": "complex-cell-and-pairing",
+      "conclusion": "所有配对共同确定原胞元差算子加上正交补的零算子，保持其完整迹范数。",
+      "definitions": "实线环境包含胞元内函数的零延拓。核配对先对输入变量积分，再以测试向量的共轭对输出积分。",
+      "dependencies": "用复 Hilbert 空间内积的共轭约定和零延拓等距嵌入解释 Mathlib 中的算子表示。",
+      "hypotheses": "允许的宽度有限且严格为正。两变量截取都在同一开胞元，内积对第二变量线性。",
+      "nonvacuity": "有限胞元内的平方可积函数可积，核由几何衰减级数与有界参考项给出，配对积分有通常含义。",
+      "quantifiers": "表示条件对复勒贝格平方可积空间内的每个输入向量和每个测试向量成立。",
+      "scope_and_credit": "胞元、勒贝格测度和秩一约定来自 loning 的模型。替换为 Hilbert 空间缩写补上非可计算修饰符。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相位为二倍圆周率的整数倍时，唯一零频率项取零。两倍圆周率平移可通过整数重编号核对。",
+      "clause": "strict-positive-bloch-symbol",
+      "conclusion": "核的布洛赫项前因子为二倍圆周率除以宽度，每个严格正频率项按该频率作实指数衰减。",
+      "definitions": "频率为相位加二倍圆周率乘整数再除以宽度。秩一核的两端相乘得到输出减输入的复指数。",
+      "dependencies": "整数级数的绝对收敛和秩一核的内积约定支持从胞元算子识别 Lean 中的核。",
+      "hypotheses": "宽度严格为正使相邻整数指标的频率递增，每步增量为二倍圆周率除以宽度。",
+      "nonvacuity": "每个实相位都有严格正频率的整数尾部，正宽度使其指数权重形成可求和的几何尾部。",
+      "quantifiers": "每个实相位及允许宽度使用整指标级数，并单独测试每项频率的严格正性。",
+      "scope_and_credit": "本条对应 loning 模型里的整胞元布洛赫符号与严格正频率接缝约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角线处参考核等于一。胞元以外的输入或输出由指示函数决定为零。",
+      "clause": "reference-kernel-and-subtraction",
+      "conclusion": "核按先取布洛赫项再减去参考项的次序形成差，并对整个差应用双变量胞元截取。",
+      "definitions": "参考核为一减虚数单位乘输出减输入所得复数的倒数，作用在与布洛赫算子相同的胞元上。",
+      "dependencies": "原书面解答用零次傅里叶系数识别参考项。冻结目标直接使用相同积分核。",
+      "hypotheses": "输入和输出坐标为实数，因而取逆前的复数实部恒为一，倒数处处有定义。",
+      "nonvacuity": "参考核在有限胞元上有界且无需主值解释，能与胞元内平方可积输入组成积分配对。",
+      "quantifiers": "每个宽度有一个与相位无关的参考算子，其核在胞元中的任意输入和输出位置按同一公式定义。",
+      "scope_and_credit": "本条锚定 loning 模型的参考柯西算子及其在局部估计中的相减顺序。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度零提供空和零。两组可独立选择，让定义适用于任意连续线性算子的奇异值。",
+      "clause": "trace-class-and-full-trace-norm",
+      "conclusion": "被同一配对确定的差算子须满足有限和有上界，参与最后实数估计的量是该有界集合的上确界。",
+      "definitions": "有限和逐项取配对的模。有上界刻画迹类，有限和集合的上确界给出完整迹范数。",
+      "dependencies": "两组有限标准正交族的配对和的变分刻画与迹类和奇异值和相符，零延拓不改变该范数。",
+      "hypotheses": "表示算子已经是复 Hilbert 空间上的连续线性算子，两组向量分别满足标准正交关系。",
+      "nonvacuity": "配对确定算子且有限和集合包含零，有界性是额外条件，因此实数上确界在目标中有完整范数含义。",
+      "quantifiers": "每个允许的宽度和相位下，对所有有限长度及两组独立的标准正交输入与输出向量取和。",
+      "scope_and_credit": "loning 的模型明确采用完整迹范数，后续评论也说明使用半迹范数会改变系数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在宽度一处对数为二的自然对数，相位接缝仍使用同一个界和严格正频率。",
+      "clause": "uniform-logarithmic-error",
+      "conclusion": "绝对值给出对数项上下两侧的统一界，完整范数下对数的系数为一。",
+      "definitions": "误差是完整迹范数减去一加宽度的自然对数后取实数绝对值。",
+      "dependencies": "书面解答由相邻胞元块合成对数主项，以远傅里叶系数及角块比较给出有界误差。",
+      "hypotheses": "宽度至少为一保证对数自变量为正，迹类条件使完整迹范数有限且定义有效。",
+      "nonvacuity": "存在量词的算子受全体核配对唯一确定，因此不能为缩小误差任意选择算子。",
+      "quantifiers": "同一绝对常数依序约束每个至少为一的宽度及每个实相位对应的差算子。",
+      "scope_and_credit": "本条对应 loning 给出的首个估计。议题第二项的全局剖面系数另有独立题号。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ea59d80914099457132a578270c2f99e40730334589c32ac850c662c2344e38c",
+  "repository": "lean4human/L4H-20261212-090557-F0D8-PhaseUniformLogarithmicLawForTheCauchyBlochCell",
+  "reviewer_operation": "site-review-2PnuaYoCcZhrd-hX0lDbGEqH7OaW5mLPXvo-UiEBNF4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the first checklist item in the issue body against the model, the first displayed estimate and its proof in the subsequent comment. The six clauses cover the order of the absolute constant, width and phase quantifiers, the complex cell pairing, the strict positive frequency sum, the reference kernel, trace class membership and the full logarithmic error. The second checklist item expressly asks for the integrated crossover coefficient and is recorded under its own problem number. The replacement adds the noncomputability modifier to the Hilbert space abbreviation reported by the old diagnostic and preserves the mathematical statement.",
+  "source_digest": "2ea4952617c17dbb85cd4d24d1eb4f059987607e57d3a33258f797734adc3f33",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that there is an absolute $C\\ge 0$ such that for all $b\\ge1$ and all $\\theta\\in\\mathbb R$, the exact cell difference is trace class and",
+      "id": "width-phase-and-constant",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 ≤ C ∧ ∀ (b θ : ℝ), 1 ≤ b →\n    ∃ T : CauchyCornerOperator,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use complex Lebesgue $L^2(0,b)$ for $b>0$. Write $e_\\xi(x)=e^{i\\xi x}$ and let $e_\\xi\\otimes e_\\xi$ act by $f\\mapsto e_\\xi\\langle e_\\xi,f\\rangle$, with the inner product linear in its second argument.",
+      "id": "complex-cell-and-pairing",
+      "lean_fragment": "noncomputable abbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $\\xi_j=(\\theta+2\\pi j)/b$, define\n$$F_b(\\theta)=\\frac{2\\pi}{b}\\sum_{\\substack{j\\in\\mathbb Z\\\\\\xi_j>0}}e^{-\\xi_j}(e_{\\xi_j}\\otimes e_{\\xi_j}).$$\nThe strict frequency cutoff applies also at the phase seam.",
+      "id": "strict-positive-bloch-symbol",
+      "lean_fragment": "noncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyBlochFrequency (b θ : ℝ) (j : ℤ) : ℝ :=\n  (θ + 2 * Real.pi * (j : ℝ)) / b\n\nnoncomputable def cauchyBlochKernel (b θ : ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle (Ioo 0 b) (Ioo 0 b) (fun x y =>\n    ((2 * Real.pi / b : ℝ) : ℂ) *\n      (∑' j : ℤ,\n        let ξ := cauchyBlochFrequency b θ j\n        if 0 < ξ then\n          Complex.exp (-(ξ : ℂ)) *\n            Complex.exp (Complex.I * (ξ : ℂ) * ((x : ℂ) - (y : ℂ)))\n        else 0) -\n      (1 - Complex.I * ((x : ℂ) - (y : ℂ)))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_0(b)$ have kernel $[1-i(x-y)]^{-1}$ on the cell.",
+      "id": "reference-kernel-and-subtraction",
+      "lean_fragment": "noncomputable def cauchyBlochKernel (b θ : ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle (Ioo 0 b) (Ioo 0 b) (fun x y =>\n    ((2 * Real.pi / b : ℝ) : ℂ) *\n      (∑' j : ℤ,\n        let ξ := cauchyBlochFrequency b θ j\n        if 0 < ξ then\n          Complex.exp (-(ξ : ℂ)) *\n            Complex.exp (Complex.I * (ξ : ℂ) * ((x : ℂ) - (y : ℂ)))\n        else 0) -\n      (1 - Complex.I * ((x : ℂ) - (y : ℂ)))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the exact cell difference is trace class and\n$$\\big|\\|F_b(\\theta)-C_0(b)\\|_1-\\log(1+b)\\big|\\le C.$$",
+      "id": "trace-class-and-full-trace-norm",
+      "lean_fragment": "def cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\big|\\|F_b(\\theta)-C_0(b)\\|_1-\\log(1+b)\\big|\\le C.$$",
+      "id": "uniform-logarithmic-error",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 ≤ C ∧ ∀ (b θ : ℝ), 1 ≤ b →\n    ∃ T : CauchyCornerOperator,\n      cauchyRepresents (cauchyBlochKernel b θ) T ∧\n        cauchyIsTraceClass T ∧\n        |cauchyFullTraceNorm T - Real.log (1 + b)| ≤ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-46738d0d861b64a3d1cf671313f3d1a52a96e16c",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for trace class membership and a single absolute bound on the error between the full trace norm of the exact cell difference and the natural logarithm of one plus the cell width, for every width at least one and every real phase.",
+      "credit": "The GitHub user loning posed the local question in the first checklist item of Trureturing Books issue 10021 and gave a written proof in a later comment, from the analysis of the symbol and its Fourier coefficients through the adjacent cell blocks.",
+      "motivation": "The large product crossover depends on the size of the exact cell difference before averaging over phases. An error bound uniform over all phases also controls the value at the phase seam.",
+      "statement": "Prove that there is an absolute $C\\ge 0$ such that for all $b\\ge1$ and all $\\theta\\in\\mathbb R$, the exact cell difference is trace class and\n$$\\big|\\|F_b(\\theta)-C_0(b)\\|_1-\\log(1+b)\\big|\\le C.$$",
+      "title": "Phase-uniform logarithmic trace-norm law for the Cauchy Bloch cell"
+    },
+    "zh": {
+      "contribution": "目标要求对每个至少为一的宽度和每个实相位证明精确胞元差属于迹类，并用同一个绝对常数控制其完整迹范数与一加胞元宽度的自然对数之间的误差。",
+      "credit": "GitHub 用户 loning 在 Trureturing Books 第 10021 号议题的第一项提出局部问题，并在同一议题的后续评论中给出书面证明，从符号及其傅里叶系数一直分析到相邻胞元块。",
+      "motivation": "大乘积极限的交叉剖面依赖相位平均前的精确胞元差。对所有相位一致的误差界也控制相位接缝处的算子。",
+      "statement": "证明存在绝对常数 $C\\ge0$，使对所有 $b\\ge1$ 和 $\\theta\\in\\mathbb R$，精确胞元差算子属于迹类，且\n$$\\big|\\|F_b(\\theta)-C_0(b)\\|_1-\\log(1+b)\\big|\\le C.$$",
+      "title": "柯西布洛赫胞元关于相位一致的迹范数对数律"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-090557-F0D8-PhaseUniformLogarithmicLawForTheCauchyBlochCell",
+  "review_scope": {
+    "boundary_cases": "The lower width endpoint is included. Strictly positive frequencies exclude the zero term at every phase seam, and finite cell endpoints are Lebesgue null sets.",
+    "correspondence": {
+      "conclusion": "The exact cell difference is trace class and its full trace norm stays within one absolute constant of the natural logarithm of one plus the width.",
+      "correspondence": "Universal quantification over real phases is equivalent to the supremum bound in the written answer. Extending the cell operator by zero adds a zero summand and preserves its full trace norm.",
+      "definitions": "The complex Lebesgue cell is identified with the subspace of functions supported on the cell in the complex square integrable space on the line. The rank one convention, strictly positive Bloch series and reference Cauchy kernel are identified by their zero extended pairings.",
+      "hypotheses": "The model uses a positive real width and the estimate requires width at least one. All real phases remain in scope.",
+      "reviewer": "site-review-2PnuaYoCcZhrd-hX0lDbGEqH7OaW5mLPXvo-UiEBNF4",
+      "scope": "The local estimate corresponds to the original first checklist item. The physical crossover profile and its ordered limits belong to the second question.",
+      "source_statement": "The first checklist item in Books issue 10021 requests the exact cell logarithmic trace-norm law with a phase-uniform bounded remainder."
+    },
+    "dependencies": "The target imports Mathlib. Its integral pairing uses Lebesgue measure with zero extension on both variables. Trace class membership and the full trace norm use the variational characterization by finite pairs of orthonormal families.",
+    "domains": "Widths are real, phases run over the real line and the Bloch sum is indexed by integers. The ambient space is complex Lebesgue square-integrable functions.",
+    "nonvacuity": "Width one and phase zero are admitted and define a nonempty cell with a convergent positive-frequency series. The finite trace sums include the empty sum.",
+    "preparer": "site-publication-46738d0d861b64a3d1cf671313f3d1a52a96e16c",
+    "reviewer": "site-review-2PnuaYoCcZhrd-hX0lDbGEqH7OaW5mLPXvo-UiEBNF4",
+    "source_sha256": "2ea4952617c17dbb85cd4d24d1eb4f059987607e57d3a33258f797734adc3f33",
+    "target_digest": "8b21a40e52cd6c409aa0de68220a7c0f7251975bf5e562a269618865f88d28b6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "loning"
+    ],
+    "locator": "First checklist item, the local law for the exact cell with a phase-uniform remainder. 核对清单第一项，精确胞元的相位一致局部余项。",
+    "path": "README.md",
+    "prior_credit": "loning supplied the subsequent written proof in the same issue thread. Theorem, first displayed estimate, and the proof from the symbol and its Fourier coefficients through the adjacent-cell blocks. loning 在同一议题的后续评论中给出了书面证明。定理的第一个估计，以及证明中从符号及其傅里叶系数到相邻胞元块的各节。",
+    "revision": "46738d0d861b64a3d1cf671313f3d1a52a96e16c",
+    "sha256": "2ea4952617c17dbb85cd4d24d1eb4f059987607e57d3a33258f797734adc3f33"
+  },
+  "source_digest": "2ea4952617c17dbb85cd4d24d1eb4f059987607e57d3a33258f797734adc3f33",
+  "sources": {
+    "README.md": {
+      "sha256": "2ea4952617c17dbb85cd4d24d1eb4f059987607e57d3a33258f797734adc3f33"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set Filter\nopen scoped BigOperators ENNReal\n\nnoncomputable abbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g\n\ndef cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyBlochFrequency (b θ : ℝ) (j : ℤ) : ℝ :=\n  (θ + 2 * Real.pi * (j : ℝ)) / b\n\nnoncomputable def cauchyBlochKernel (b θ : ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle (Ioo 0 b) (Ioo 0 b) (fun x y =>\n    ((2 * Real.pi / b : ℝ) : ℂ) *\n      (∑' j : ℤ,\n        let ξ := cauchyBlochFrequency b θ j\n        if 0 < ξ then\n          Complex.exp (-(ξ : ℂ)) *\n            Complex.exp (Complex.I * (ξ : ℂ) * ((x : ℂ) - (y : ℂ)))\n        else 0) -\n      (1 - Complex.I * ((x : ℂ) - (y : ℂ)))⁻¹)\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 ≤ C ∧ ∀ (b θ : ℝ), 1 ≤ b →\n    ∃ T : CauchyCornerOperator,\n      cauchyRepresents (cauchyBlochKernel b θ) T ∧\n        cauchyIsTraceClass T ∧\n        |cauchyFullTraceNorm T - Real.log (1 + b)| ≤ C\n",
+    "state": "preparing",
+    "target_digest": "8b21a40e52cd6c409aa0de68220a7c0f7251975bf5e562a269618865f88d28b6"
+  },
+  "target_id": "proposition"
+}
